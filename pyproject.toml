@@ -1,0 +1,4 @@
+[project]
+name = "lsw-acceptance-backend"
+version = "0.0.0"
+description = "Synthetic acceptance fixture"
