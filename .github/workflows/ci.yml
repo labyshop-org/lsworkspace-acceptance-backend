@@ -1,0 +1,16 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  required-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fails when FAIL_CHECK exists
+        run: |
+          if [ -f FAIL_CHECK ]; then echo "FAIL_CHECK is present"; exit 1; fi
+          python3 -c "import app; assert app.add(1, 2) == 3"
